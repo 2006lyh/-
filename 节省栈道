@@ -1,0 +1,37 @@
+#ifndef MYSWITCHDEF_H
+#define MYSWITCHDEF_H
+
+#include <afxwin.h>
+#include <Windows.h>
+
+#define KEY TRUE
+
+#if KEY
+#define G_SHOW(id) GetDlgItem(id)->ShowWindow(SW_SHOW)
+#define G_HIDE(id) GetDlgItem(id)->ShowWindow(SW_HIDE)
+
+
+#else
+
+#endif
+
+#endif
+//以上内容放在一个h文件中
+//以下内容放在需要用到的cpp文件中注意需要引用上述内容所在的文件
+#define JISHA(LEV,id1,id2,id3)\
+switch(LEV)\
+{\
+case 1:\
+G_HIDE(id1);\
+G_HIDE(id2);\
+G_SHOW(id3);\
+break;\
+case 2:\
+case 3:break;\
+default:break;\
+}
+//使用
+//void/bool 函数名称{JISHA(LEV,id1,id2,id3)}
+//LEV,为整数变量不兼容浮点
+//id1，2为你需要隐藏的控件id，id3为要显示的空间id
+//后续出现更多的情况只需要在宏中把case数量增多
